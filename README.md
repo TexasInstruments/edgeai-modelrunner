@@ -15,6 +15,7 @@ Prepare, compile, benchmark and run deep learning models on TI processors with t
 [Overview](#-overview) ·
 [Components](#-components) ·
 [Workflow](#-workflow) ·
+[Get the code](#-get-the-code) ·
 [Quick start](#-quick-start) ·
 [AI agents](#-ai-agent-support) ·
 [Devices](#%EF%B8%8F-supported-devices) ·
@@ -76,6 +77,30 @@ flowchart LR
 ```
 
 The full flow, step by step, is in the [Quick start](#-quick-start) below.
+
+---
+
+## 📥 Get the code
+
+The components are [git submodules](https://git-scm.com/book/en/v2/Git-Tools-Submodules), so clone with `--recurse-submodules` to get them all:
+
+```bash
+git clone --recurse-submodules https://github.com/TexasInstruments/edgeai-modelrunner.git
+cd edgeai-modelrunner
+```
+
+To update to the latest version later, run [submod_update.sh](packaging/submod_update.sh) from the repository:
+
+```bash
+./packaging/submod_update.sh
+```
+
+It pulls this repository from GitHub, then moves every component to the commit that this repository records, also fetched from GitHub. If you already cloned without `--recurse-submodules`, `./packaging/submod_update.sh` also fetches the missing components.
+
+`./packaging/submod_update.sh --no-pull` updates only the components, to match a version you checked out yourself, for example a release tag. Run `./packaging/submod_update.sh --help` for details.
+
+> [!NOTE]
+> If you have changed files or made commits inside a component, `submod_update.sh` stops and lists them without changing anything. Commit, stash or discard that work first.
 
 ---
 
