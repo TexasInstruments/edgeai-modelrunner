@@ -2,3 +2,7 @@
 	path = edgeai-tidlrunner
 	url = https://github.com/TexasInstruments/edgeai-tidlrunner.git
 	branch = r11.2.16
+[submodule "edgeai-modelzoo"]
+	path = edgeai-modelzoo
+	url = https://github.com/TexasInstruments/edgeai-modelzoo.git
+	branch = r11.2.16
