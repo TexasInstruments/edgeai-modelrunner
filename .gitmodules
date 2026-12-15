@@ -6,3 +6,7 @@
 	path = edgeai-modelzoo
 	url = https://github.com/TexasInstruments/edgeai-modelzoo.git
 	branch = r11.2.16
+[submodule "edgeai-modelhub"]
+	path = edgeai-modelhub
+	url = https://github.com/TexasInstruments/edgeai-modelhub.git
+	branch = r11.2.16
