@@ -1,0 +1,4 @@
+[submodule "edgeai-tidlrunner"]
+	path = edgeai-tidlrunner
+	url = https://github.com/TexasInstruments/edgeai-tidlrunner.git
+	branch = r11.2.16
