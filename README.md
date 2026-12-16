@@ -89,7 +89,7 @@ git clone --recurse-submodules https://github.com/TexasInstruments/edgeai-modelr
 cd edgeai-modelrunner
 ```
 
-To update to the latest version later, run [submod_update.sh](packaging/submod_update.sh) from the repository:
+To update to the latest version later, run [submod_update.sh](packaging/submod_update.sh) from the repository. A plain `git pull` updates only this repository, not the components:
 
 ```bash
 ./packaging/submod_update.sh
@@ -124,21 +124,26 @@ python prepare_model.py --model <variant>
 
 ### 2 · Install edgeai-tidlrunner on the PC
 
+> [!IMPORTANT]
+> **Use a separate Python environment for edgeai-tidlrunner.** It does not share an environment with edgeai-modelhub or edgeai-modeloptimizer, and it needs Python 3.10. See the [setup guide](edgeai-tidlrunner/tidlrunner/docs/setup.md#python-environment).
+
+Create and activate the environment first, for example with pyenv, then run the setup script:
+
 ```bash
+pyenv install 3.10
+pyenv virtualenv 3.10 tidlrunner && pyenv activate tidlrunner
+
 cd edgeai-tidlrunner
 ./setup_runner_pc.sh          # PC, CPU
 # ./setup_runner_pc_gpu.sh    # PC, GPU
 ```
 
 > [!IMPORTANT]
-> **Use a separate Python environment for edgeai-tidlrunner.** It does not share an environment with edgeai-modelhub or edgeai-modeloptimizer, and it has its own Python version requirement. See the [setup guide](edgeai-tidlrunner/tidlrunner/docs/setup.md#python-environment).
-
-> [!IMPORTANT]
 > **Compiled artifacts run only with the same tidl-tools version they were compiled with.** Each release branch is tied to one tidl-tools version, which must match the SDK on your EVM. Read the [setup guide](edgeai-tidlrunner/tidlrunner/docs/setup.md#version-compatibility-important-information) before you install anything.
 
 ### 3 · Compile and validate on the PC
 
-Compile the model on a PC (typically Ubuntu Linux), then run it in PC host emulation to check its outputs and accuracy before you move to hardware. Run these from the edgeai-tidlrunner folder:
+Compile the model on a PC (typically Ubuntu Linux), then run it in PC host emulation to check its outputs and accuracy before you move to hardware. The commands work from any folder, but it is best to run them from the edgeai-tidlrunner folder:
 
 ```bash
 tidlrunner-cli compile --target_device <device> --config_path /path/to/<model>_config.yaml
@@ -146,7 +151,6 @@ tidlrunner-cli infer   --target_device <device> --config_path /path/to/<model>_c
 ```
 
 #### Notes
-- edgeai-tidlrunner commands such as compile, infer etc can be run from any folder, but it is best that it is run from inside edgeai-tidlrunner 
 - See example config files given in [edgeai-tidlrunner/data/configs/samples/models](./edgeai-tidlrunner/data/configs/samples/models/), [edgeai-tidlrunner/data/configs/modelzoo/models](./edgeai-tidlrunner/data/configs/modelzoo/models/) and [edgeai-modelhub/models](./edgeai-modelhub/models/)
 - To check quickly whether any ONNX model compiles, run `tidlrunner-cli compile --model_path /path/to/model.onnx --target_device AM62A`. This uses random calibration data, so the outputs may not be as expected and are not suitable for measuring accuracy. It is still useful to see how the model compiles (for example, how many subgraphs it has) and to measure inference time on the device.
 - For correct outputs, use a config file with suitable input dataset or dataloader settings. See the [user guide](edgeai-tidlrunner/tidlrunner/docs/user_guide.md) and the [options reference](edgeai-tidlrunner/tidlrunner/docs/options.md).
@@ -171,13 +175,13 @@ To build your own application, use the same artifacts with [edgeai-tidl-tools](h
 
 TI MPU devices with the C7x NPU:
 
-| Device family | Devices |
-|---|---|
-| **AM62A** | AM62A3 · AM62A7 |
-| **J722S** | AM67A · TDA4AEN |
-| **J721E** | TDA4VM |
-| **J721S2** | AM68A · TDA4VE · TDA4VL · TDA4AL |
-| **J784S4** | AM69A · TDA4VH · TDA4AH |
+| Device family | Devices | `--target_device` |
+|---|---|---|
+| **AM62A** | AM62A3 · AM62A7 | `AM62A` |
+| **J722S** | AM67A · TDA4AEN | `AM67A` |
+| **J721E** | TDA4VM | `TDA4VM` |
+| **J721S2** | AM68A · TDA4VE · TDA4VL · TDA4AL | `AM68A` |
+| **J784S4** | AM69A · TDA4VH · TDA4AH | `AM69A` |
 
 For SDK versions and compatibility, see the [Edge AI developer landing page](https://github.com/TexasInstruments/edgeai/tree/main/edgeai-mpu) and the [edgeai-tidl-tools compatibility table](https://github.com/TexasInstruments/edgeai-tidl-tools/blob/master/docs/sdk_version_compatibility_table.md).
 
@@ -235,6 +239,12 @@ Where the agent files are:
 | PyTorch model optimization | [edgeai-modeloptimizer/torchmodelopt](edgeai-modeloptimizer/torchmodelopt/README.md) |
 | TIDL internals and supported operators | [edgeai-tidl-tools](https://github.com/TexasInstruments/edgeai-tidl-tools) |
 | Using an AI agent for the BYOM flow | [AGENTS.md](AGENTS.md) · [.agents/skills](.agents/skills/) |
+
+
+## Miscllaneous
+
+- This repository uses git submodule - we have a small git tool to manage the changes between internal and external repositories. See it here [packaging/git-submod](./packaging/git-submod)
+- To make changes in the components and publish them, see [packaging/README.md](packaging/README.md).
 
 ---
 
