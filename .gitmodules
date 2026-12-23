@@ -1,16 +1,16 @@
 [submodule "edgeai-tidlrunner"]
 	path = edgeai-tidlrunner
-	url = https://github.com/TexasInstruments/edgeai-tidlrunner.git
+	url = ../edgeai-tidlrunner.git
 	branch = r11.2.16
 [submodule "edgeai-modelzoo"]
 	path = edgeai-modelzoo
-	url = https://github.com/TexasInstruments/edgeai-modelzoo.git
+	url = ../edgeai-modelzoo.git
 	branch = r11.2.16
 [submodule "edgeai-modelhub"]
 	path = edgeai-modelhub
-	url = https://github.com/TexasInstruments/edgeai-modelhub.git
+	url = ../edgeai-modelhub.git
 	branch = r11.2.16
 [submodule "edgeai-modeloptimizer"]
 	path = edgeai-modeloptimizer
-	url = https://github.com/TexasInstruments/edgeai-modeloptimizer.git
+	url = ../edgeai-modeloptimizer.git
 	branch = r11.2.16
