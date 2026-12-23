@@ -32,7 +32,6 @@ Use one environment per component. The docs are tested with pyenv; venv or conda
 |---|---|---|
 | `tidlrunner` | 3.10 (required by tidl-tools on PC) | compile, infer, evaluate, inspect |
 | `modelhub` | per the model's README | `prepare_model.py` |
-| `lmopt` | per `edgeai-modeloptimizer/lmopt/setup.sh` | LLM / VLM / VLA export and quantization |
 | `torchmodelopt` | ≥ 3.7 | PyTorch quantization, sparsity, distillation |
 
 Example for tidlrunner (ask before installing Python versions):

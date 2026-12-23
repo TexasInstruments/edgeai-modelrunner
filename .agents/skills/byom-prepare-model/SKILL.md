@@ -1,6 +1,6 @@
 ---
 name: byom-prepare-model
-description: Prepare a model for TIDL compilation - run a modelhub prepare_model.py, export a PyTorch model to ONNX, optimize it with torchmodelopt, or export and quantize a HuggingFace LLM, VLM or VLA with edgeai-lmopt. Use when the user has a model that is not yet an ONNX or TFLite file ready for compilation.
+description: Prepare a model for TIDL compilation - run a modelhub prepare_model.py, export a PyTorch model to ONNX, or optimize it with torchmodelopt. Use when the user has a model that is not yet an ONNX or TFLite file ready for compilation.
 ---
 
 # BYOM: prepare a model
@@ -44,28 +44,7 @@ Dynamic dimensions cause "Unknown input dimension, not supported by TIDL". Detec
 
 ## C. HuggingFace LLM, VLM or VLA
 
-Use the `lmopt` environment (`cd edgeai-modeloptimizer/lmopt && ./setup.sh`).
-
-| Model type | Exporter |
-|---|---|
-| LLM, VLM | `mobius` (default) |
-| From an NVIDIA TensorRT-Edge-LLM flow | `trt_edgellm` |
-| VLA, or models the others don't support | `native` (`--model-type` e.g. `qwen3`, `qwen3-vl`, `smolvla`, `pi05`, `gr00t-n17`, `alpamayo1`, `cosmos-reason2`, `cosmos3-edge-reasoner`, `cosmos3-edge-policy`) |
-
-```bash
-# Export and quantize (default: NVFP4 weights in FP8 containers, FP8 activations)
-edgeai-lmopt export <hf_model_id> --output-dir onnx/<name> --exporter mobius --quantize
-# VLA example
-edgeai-lmopt export lerobot/pi05_libero_finetuned_v044 --exporter native --output-dir onnxs/pi05
-# Check the output on ONNX Runtime
-python examples/llm_infer.py -m onnx/<name>/llm -p "What is Edge AI?"
-```
-
-- Check `edgeai-modeloptimizer/lmopt/examples/supported_models.md` for tested models before starting.
-- Calibration data for VLAs: `edgeai_lmopt/tools/download_libero.py` or `download_droid_subset.py`. These are large downloads, so ask first.
-- `--trust-remote-code` runs code from the HuggingFace repo. Use it only when the user confirms they trust the repo.
-- **tidlrunner support on this branch:** the `lmevaluate` and `lmdemo` commands are documented in `options.md`, but the `lm` module is commented out in `edgeai-tidlrunner/tidlrunner/edgeai_tidlrunner/runner/pipelines.py`. Run `tidlrunner-cli help` to check whether they are available before planning on them. If not, validate with the lmopt example scripts on ONNX Runtime and tell the user.
-- References: `edgeai-modeloptimizer/lmopt/README.md`, `lmopt/edgeai_lmopt/README.md` (CLI), `lmopt/examples/README.md`.
+Not yet supported in this release. Tell the user that, and do not try to export or compile these models. Offer the other paths (modelhub, modelzoo, or an ONNX file).
 
 ## D. TensorFlow / Keras
 

@@ -1,6 +1,6 @@
 ---
 name: byom-troubleshoot
-description: Diagnose errors in the TI BYOM flow - tidlrunner-cli compile or infer failures, TIDL unsupported layers, dynamic shapes, VX_ZONE_ERROR on the EVM, version mismatches, ONNX Runtime CHECK failed errors, wrong outputs or accuracy loss. Use whenever a tidlrunner, TIDL, lmopt or prepare_model.py step fails or gives unexpected results.
+description: Diagnose errors in the TI BYOM flow - tidlrunner-cli compile or infer failures, TIDL unsupported layers, dynamic shapes, VX_ZONE_ERROR on the EVM, version mismatches, ONNX Runtime CHECK failed errors, wrong outputs or accuracy loss. Use whenever a tidlrunner, TIDL or prepare_model.py step fails or gives unexpected results.
 ---
 
 # BYOM troubleshooting
@@ -29,7 +29,6 @@ description: Diagnose errors in the TI BYOM flow - tidlrunner-cli compile or inf
 | `CHECK failed: (index) < (current_size_)` in your own app | Different `.onnx` than the one compiled, or different `graph_optimization_level` | Use the model from the work_dir and the session options from its `config.yaml`. |
 | EVM can't clone the repo | Proxy | Set `HTTPS_PROXY`, or use the NFS option (`byom-evm`). |
 | Inference times on PC look wrong | PC emulation gives estimates | Measure on the EVM. |
-| nvfp4 LLM fails in ONNX Runtime | ORT version | See the note in `edgeai-tidlrunner/data/configs/samples/llm_evaluate.yaml` and `lmopt/README.md` (`convert-for-onnxrt`). |
 
 ## More logs
 
@@ -41,5 +40,4 @@ description: Diagnose errors in the TI BYOM flow - tidlrunner-cli compile or inf
 
 - `edgeai-tidlrunner/tidlrunner/docs/faq.md`
 - [edgeai-tidl-tools FAQ](https://github.com/TexasInstruments/edgeai-tidl-tools/blob/master/docs/faq.md) and [debugging.md](https://github.com/TexasInstruments/edgeai-tidl-tools/blob/master/docs/debugging.md)
-- `edgeai-modeloptimizer/lmopt/README.md` for language model export
 - If still unresolved: [TI E2E forum](https://e2e.ti.com/support/processors-group/processors/f/processors-forum). Offer to draft the report with the exact command, versions, device and log excerpt. Do not post it for the user.

@@ -27,7 +27,7 @@ Then run `python tools/agent/check_env.py --device <DEVICE> --sdk <SDK>` from th
 | edgeai-modelzoo model | `byom-setup` → `byom-compile` with configs in `edgeai-tidlrunner/data/configs/modelzoo` (or the pre-compiled artifacts in `edgeai-modelzoo/modelartifacts`) → `byom-evm` |
 | ONNX / TFLite file | `byom-setup` → `byom-config` → `byom-compile` → `byom-validate` → `byom-evm` |
 | PyTorch model | `byom-prepare-model` (export to ONNX, optional torchmodelopt) → then as ONNX |
-| HuggingFace LLM / VLM / VLA | `byom-prepare-model` (lmopt export and quantize) → see the language-model notes in `byom-prepare-model` |
+| HuggingFace LLM / VLM / VLA | Not yet supported in this release (see `byom-prepare-model`) |
 
 On any error, use `byom-troubleshoot`.
 

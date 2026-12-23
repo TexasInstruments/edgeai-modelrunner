@@ -10,7 +10,6 @@ EdgeAI ModelRunner packages TI's Edge AI model tools for the Bring Your Own Mode
 |---|---|---|
 | `edgeai-modelhub/` | Recent pre-trained vision models, each with `prepare_model.py` and a compile config | `edgeai-modelhub/README.md` |
 | `edgeai-modelzoo/` | Ready-to-use vision models, accuracy reports, pre-compiled artifacts | `edgeai-modelzoo/README.md` |
-| `edgeai-modeloptimizer/lmopt/` | Export and quantize HuggingFace LLMs, VLMs, VLAs to ONNX (`edgeai-lmopt`) | `edgeai-modeloptimizer/lmopt/README.md` |
 | `edgeai-modeloptimizer/torchmodelopt/` | PyTorch quantization, sparsity, distillation | `edgeai-modeloptimizer/torchmodelopt/README.md` |
 | `edgeai-tidlrunner/` | `tidlrunner-cli`: compile, infer, evaluate, inspect, benchmark | `edgeai-tidlrunner/tidlrunner/docs/` |
 | `tools/agent/` | Helper scripts for agents (see below) | this file |
