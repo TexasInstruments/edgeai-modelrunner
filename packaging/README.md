@@ -60,8 +60,9 @@ It never force-pushes.
 To keep the Bitbucket address out of `submod.ini`, which is published with each release:
 1. Set the variable in `~/.bashrc`:
    ```bash
-   export GIT_SUBMOD_INTERNAL_URL=ssh://git@bitbucket.itg.ti.com/edgeai-algo/
+   export GIT_SUBMOD_INTERNAL_URL=<internal base url, ending in />
    ```
+   Ask your team for the value; it is deliberately not written in this repository.
 2. Delete the `url =` line under `[remote "internal"]`.
 
 Every developer then needs that variable; users don't.

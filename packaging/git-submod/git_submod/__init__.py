@@ -487,7 +487,7 @@ def cmd_remove(c, args, yes):
     require_clean()
     (name,) = c.m.select([name])
     path = c.get(name, "path")
-    if not path or path.startswith("/") or ".." in path:
+    if not path or path.startswith("/") or ".." in path.split("/"):
         raise Die(f"refusing to remove suspicious path '{path}'")
     if not (yes or DRY):
         answer = input(f"Remove submodule {name} ({path}) and its manifest entry? [y/N] ")
@@ -598,6 +598,14 @@ def cmd_push(c, names):
         if release and not on_a_remote(path, commit_id, iname):
             raise Die(f"{name}: {commit_id[:9]} is not on the internal remote '{iname}'; "
                       f"push it internally first (git submod push {name})")
+        if release and cur:
+            # a release publishes what this repository records, not whatever
+            # the branch has moved on to
+            recorded = out("rev-parse", f"HEAD:{path}")
+            if commit_id != recorded:
+                raise Die(f"{name}: at {commit_id[:9]}, but this repository records "
+                          f"{recorded[:9]}; record it (git add {path} && git commit), "
+                          "or check out the recorded commit")
         plan.append((name, path, commit_id, target, what))
 
     # this repository, last, so the remote never has a pointer to a missing commit
@@ -689,7 +697,7 @@ def check_submodule(c, name, seen):
     if depth and not depth.isdigit():
         err(f"manifest: depth is '{depth}', must be a number")
     if path:
-        if path.startswith("/") or ".." in path:
+        if path.startswith("/") or ".." in path.split("/"):
             err(f"manifest: unsafe path '{path}'")
             bad = True
         if path in seen:

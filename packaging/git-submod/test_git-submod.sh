@@ -31,6 +31,7 @@ export HOME="${T}/home" GIT_CONFIG_NOSYSTEM=1
 export GIT_CONFIG_COUNT=1 GIT_CONFIG_KEY_0=protocol.file.allow GIT_CONFIG_VALUE_0=always
 export GIT_AUTHOR_NAME=test GIT_AUTHOR_EMAIL=test@example.com
 export GIT_COMMITTER_NAME=test GIT_COMMITTER_EMAIL=test@example.com
+unset GIT_SUBMOD_INTERNAL_URL GIT_SUBMOD_PUBLIC_URL   # the user's own urls must not leak in
 mkdir -p "${HOME}"
 
 PASS=0
@@ -519,6 +520,13 @@ if [ -f "${UPDIR}/submod_release.sh" ]; then
     expect_fail "release refuses a parent commit that is not on internal" "${R}"
     log_has "it says to push internally first" "is not on the internal remote .*push it internally first"
     git reset -q --hard HEAD~1
+    # a component commit that is on internal, but ahead of the recorded one
+    git -C compa commit -q --allow-empty -m "on internal, not recorded"
+    git -C compa push -q origin HEAD:refs/heads/side
+    git -C compa fetch -q origin +refs/heads/side:refs/remotes/origin/side
+    expect_fail "release refuses a component ahead of the recorded commit" "${R}"
+    log_has "it says what is recorded" "but this repository records"
+    git -C compa reset -q --hard "${rel_compa}"
     same "nothing was published by the refusals" "$(git -C "${T}/public/parent.git" rev-parse main)" "${pub_before}"
 
     # the release
