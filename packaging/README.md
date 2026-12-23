@@ -1,9 +1,8 @@
-
 ## 🔧 Maintaining this repository
 
-The component folders are git submodules. The scripts in this folder manage them. They are driven by the manifest [submod.ini](submod.ini), which lists the components, their branch, and their internal (Bitbucket) and public (GitHub) URLs.
+The component folders are git submodules. The scripts in this folder manage them. They use git's own configuration: the remotes of this repository (`git remote -v`), and the components listed in [.gitmodules](../.gitmodules), each with its branch and a relative url (`../<repo>.git`). Nothing else is configured.
 
-The scripts run the [git-submod](git-submod/README.md) tool. You don't need to call it directly.
+The scripts run the [git-submods](git-submods/README.md) tool. You don't need to call it directly.
 
 ### Scripts
 
@@ -11,68 +10,56 @@ All scripts work from any folder.
 
 | Script | What it does |
 |---|---|
-| [submod_pull.sh](submod_pull.sh) | Makes a new version: moves each component to the newest commit of its tracked branch on the internal remote, and commits that here, one commit per component. |
-| [submod_push.sh](submod_push.sh) | Pushes the components, then this repository, to the internal remote. |
-| [submod_release.sh](submod_release.sh) | Publishes a release on GitHub. Pushes only commits that are already on the internal remote. |
-| [submod_status.sh](submod_status.sh) | Shows the branch, commit, local changes and ahead/behind of each component. |
-| [submod_check.sh](submod_check.sh) | Looks for errors in the manifest, `.gitmodules` and the components. |
-| [submod_update.sh](submod_update.sh) | For users: gets the version that this repository records, from GitHub. |
-| [submod.sh](submod.sh) | Any other command, for example `./submod.sh add <name>` or `./submod.sh set-branch <branch>`. The others all run this one. |
+| [submods_pull.sh](submods_pull.sh) | Makes a new version: moves each component to the newest commit of its tracked branch on origin, and commits that here, one commit per component. |
+| [submods_push.sh](submods_push.sh) | Pushes the components, then this repository, to origin. |
+| [submods_release.sh](submods_release.sh) | Publishes to the `github` remote: the same as `submods.sh --remote github push`. Assumes a remote named `github` exists in this clone. |
+| [submods_status.sh](submods_status.sh) | Shows the branch, commit, local changes and ahead/behind of each component. |
+| [submods_check.sh](submods_check.sh) | Looks for errors in `.gitmodules`, the remotes and the components. |
+| [submods_update.sh](submods_update.sh) | For users: gets the version that this repository records, from origin. |
+| [submods.sh](submods.sh) | Any other command, with any option, for example `./submods.sh --remote github push` or `./submods.sh add <name> <branch>`. The others all run this one. |
 
 Details:
 
-- **Dry run:** every script takes `-n`, which shows the commands without changing anything, for example `./submod_pull.sh -n`.
-- **Some components only:** `submod_pull.sh`, `submod_push.sh`, `submod_release.sh`, `submod_status.sh` and `submod_check.sh` take component names, for example `./submod_pull.sh edgeai-tidlrunner`.
-- **Local work is safe:** `submod_pull.sh` skips a component with uncommitted changes or unpushed commits, and refuses to run while this repository has uncommitted changes.
+- **Dry run:** every script takes `-n`, which shows the commands without changing anything, for example `./submods_pull.sh -n`.
+- **Some components only:** `submods_pull.sh`, `submods_push.sh`, `submods_status.sh` and `submods_check.sh` take component names, for example `./submods_pull.sh edgeai-tidlrunner`.
+- **Local work is safe:** `submods_pull.sh` skips a component with uncommitted changes or unpushed commits, and refuses to run while this repository has uncommitted changes.
 
 ### Typical workflow
 
 ```bash
-./packaging/submod_pull.sh          # new version from internal; review the commits with git log
-./packaging/submod_push.sh          # push it internally
-./packaging/submod_release.sh -n    # show what a release would push
-./packaging/submod_release.sh       # publish it on GitHub
+./packaging/submods_pull.sh                      # new version from origin; review the commits with git log
+./packaging/submods_push.sh                      # push it to origin
+./packaging/submods_release.sh -n               # show what publishing to github would push
+./packaging/submods_release.sh                   # publish to github, after a question
 ```
+
+### Publishing
+
+`push --remote <name>` to any remote other than `origin` publishes. It pushes the commits this repository records, and only if they are already on origin. It stops before pushing anything if:
+- a component is on a feature branch;
+- a component isn't at its recorded commit;
+- anything isn't on origin yet.
+
+It asks before it pushes (`-y` skips the question). It never force-pushes.
+
+The remote must exist in this clone, once: `git remote add github <url>`.
 
 ### Changing a component
 
-After `submod_pull.sh`, each component is on its tracked branch, so you can commit in it right away:
+After `submods_pull.sh`, each component is on its tracked branch, so you can commit in it right away:
 
 ```bash
 cd <component>
 git commit -am "..."
 cd -
 git add <component> && git commit -m "Update <component>"
-./packaging/submod_push.sh          # pushes the component first, then this repository
+./packaging/submods_push.sh          # pushes the component first, then this repository
 ```
-
-### A release
-
-`submod_release.sh` pushes the commits this repository records to GitHub. It stops before pushing anything if:
-- a component is on a feature branch;
-- a component isn't at its recorded commit;
-- anything isn't on Bitbucket yet.
-
-It never force-pushes.
-
-### The internal URL
-
-To keep the Bitbucket address out of `submod.ini`, which is published with each release:
-1. Set the variable in `~/.bashrc`:
-   ```bash
-   export GIT_SUBMOD_INTERNAL_URL=<internal base url, ending in />
-   ```
-   Ask your team for the value; it is deliberately not written in this repository.
-2. Delete the `url =` line under `[remote "internal"]`.
-
-Every developer then needs that variable; users don't.
 
 ### Checking before you push
 
-To run `submod_check.sh` automatically before every `git push` of this repository, enable the hook once per clone:
+To run `submods_check.sh` automatically before every `git push` of this repository, enable the hook once per clone:
 
 ```bash
-git config core.hooksPath packaging/git-submod/githooks
+git config core.hooksPath packaging/git-submods/githooks
 ```
-
----

@@ -89,18 +89,18 @@ git clone --recurse-submodules https://github.com/TexasInstruments/edgeai-modelr
 cd edgeai-modelrunner
 ```
 
-To update to the latest version later, run [submod_update.sh](packaging/submod_update.sh) from the repository. A plain `git pull` updates only this repository, not the components:
+To update to the latest version later, run [submods_update.sh](packaging/submods_update.sh) from the repository. A plain `git pull` updates only this repository, not the components:
 
 ```bash
-./packaging/submod_update.sh
+./packaging/submods_update.sh
 ```
 
-It pulls this repository from GitHub, then moves every component to the commit that this repository records, also fetched from GitHub. If you already cloned without `--recurse-submodules`, `./packaging/submod_update.sh` also fetches the missing components.
+It pulls this repository from `origin`, then moves every component to the commit that this repository records, also fetched from `origin`. If you already cloned without `--recurse-submodules`, `./packaging/submods_update.sh` also fetches the missing components.
 
-`./packaging/submod_update.sh --no-pull` updates only the components, to match a version you checked out yourself, for example a release tag. Run `./packaging/submod_update.sh --help` for details.
+`./packaging/submods_update.sh --no-pull` updates only the components, to match a version you checked out yourself, for example a release tag. Run `./packaging/submods_update.sh --help` for details.
 
 > [!NOTE]
-> If you have changed files or made commits inside a component, `submod_update.sh` stops and lists them without changing anything. Commit, stash or discard that work first.
+> If you have changed files or made commits inside a component, `submods_update.sh` stops and lists them without changing anything. Commit, stash or discard that work first.
 
 ---
 
@@ -243,7 +243,7 @@ Where the agent files are:
 
 ## Miscllaneous
 
-- This repository uses git submodule - we have a small git tool to manage the changes between internal and external repositories. See it here [packaging/git-submod](./packaging/git-submod)
+- This repository uses git submodule - we have a small git tool to manage the changes between internal and external repositories. See it here [packaging/git-submods](./packaging/git-submods)
 - To make changes in the components and publish them, see [packaging/README.md](packaging/README.md).
 
 ---

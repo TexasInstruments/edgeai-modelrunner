@@ -15,7 +15,7 @@ EdgeAI ModelRunner packages TI's Edge AI model tools for the Bring Your Own Mode
 | `edgeai-tidlrunner/` | `tidlrunner-cli`: compile, infer, evaluate, inspect, benchmark | `edgeai-tidlrunner/tidlrunner/docs/` |
 | `tools/agent/` | Helper scripts for agents (see below) | this file |
 | `.agents/skills/` | Step-by-step BYOM skills in the [Agent Skills](https://agentskills.io) format (`byom`, `byom-setup`, `byom-prepare-model`, `byom-config`, `byom-compile`, `byom-validate`, `byom-evm`, `byom-troubleshoot`) | each `SKILL.md` |
-| `packaging/` | How the subrepos are synced | `packaging/README.md` |
+| `packaging/` | How the submodules are synced | `packaging/README.md` |
 
 The skills live in `.agents/skills/`, the cross-tool location. `.claude/skills` is a symlink to it so Claude Code also finds them. Edit the files in `.agents/skills/` only. A skill's folder name must match its `name:` field.
 

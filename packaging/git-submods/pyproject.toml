@@ -3,18 +3,18 @@ requires = ["setuptools>=77"]   # 77: license and license-files below
 build-backend = "setuptools.build_meta"
 
 [project]
-name = "git-submod"
+name = "git-submods"
 version = "0.1.0"
-description = "Manage git submodules from a manifest, with separate internal and public remotes"
+description = "Manage git submodules with git's own remotes and .gitmodules, with publishing to any remote"
 readme = "README.md"
 requires-python = ">=3.8"
 license = "BSD-3-Clause"
 license-files = ["LICENSE"]
 dependencies = []
 
-# pip puts a "git-submod" command on PATH; git runs it as "git submod"
+# pip puts a "git-submods" command on PATH; git runs it as "git submods"
 [project.scripts]
-git-submod = "git_submod:cli"
+git-submods = "git_submods:cli"
 
 [tool.setuptools]
-packages = ["git_submod"]
+packages = ["git_submods"]

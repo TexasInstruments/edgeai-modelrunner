@@ -1,12 +1,9 @@
 #!/usr/bin/env bash
 
-# Runs "git submod check" (the tool in the folder above this one) before every
+# Runs "git submods check" (the tool in the folder above this one) before every
 # push of this repository and stops the push if it finds errors (for example
-# an internal url in .gitmodules, which would make cloning fail for everyone
+# an absolute url in .gitmodules, which would make cloning fail for everyone
 # outside the company network). Warnings do not stop the push.
-#
-# Git runs hooks from the repository root, so the tool finds the manifest there
-# (./submod.ini or ./packaging/submod.ini) without any setting.
 #
 # Enable once per clone (see ../README.md):
 #   git config core.hooksPath <path of this folder, relative to the repository root>
@@ -15,7 +12,7 @@
 
 set -euo pipefail
 
-TOOL="$(cd "$(dirname "${BASH_SOURCE[0]}")/.." && pwd)/git-submod"
+TOOL="$(cd "$(dirname "${BASH_SOURCE[0]}")/.." && pwd)/git-submods"
 
 if ! command -v python3 >/dev/null 2>&1; then
     echo "pre-push: python3 not found; skipping the submodule check." >&2
@@ -25,7 +22,7 @@ fi
 if ! report="$(python3 "${TOOL}" check 2>&1)"; then
     echo "${report}" >&2
     echo >&2
-    echo "pre-push: 'git submod check' found errors; push stopped." >&2
+    echo "pre-push: 'git submods check' found errors; push stopped." >&2
     echo "pre-push: fix them, or push with --no-verify to skip this check." >&2
     exit 1
 fi
