@@ -201,6 +201,13 @@ expect "set-branch r1 for one submodule" "${S}" set-branch r1 compa
 same "submodule branch set" "$(git config -f .gitmodules submodule.compa.branch)" "r1"
 same "other submodule unchanged" "$(git config -f .gitmodules submodule.compb.branch)" "r2"
 
+echo "== set-branch shortcut"
+expect "submods_set_branch.sh -n r2 for one component" "${UPDIR}/submods_set_branch.sh" -n r2 compa
+log_has "it switches compa to r2" "=== compa: branch -> r2 ==="
+expect_fail "submods_set_branch.sh to a missing branch fails" "${UPDIR}/submods_set_branch.sh" nope compa
+expect "submods_set_branch.sh r1 for compa, back" "${UPDIR}/submods_set_branch.sh" r1 compa
+same "compa is back on r1" "$(git config -f .gitmodules submodule.compa.branch)" "r1"
+
 echo "== pull leaves components on their tracked branch"
 same "compa is on its tracked branch" "$(git -C compa symbolic-ref --short HEAD)" "r1"
 same "with the remote branch as upstream" "$(git -C compa rev-parse --abbrev-ref 'r1@{upstream}')" "origin/r1"
