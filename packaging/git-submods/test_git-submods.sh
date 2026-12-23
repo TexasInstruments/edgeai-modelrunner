@@ -230,6 +230,58 @@ expect_fail "push a component detached elsewhere" "${S}" push compa
 log_has "it says the commit is not the recorded one" "but this repository records"
 git -C compa switch -q r1
 
+echo "== push --branch LOCAL:REMOTE"
+git -C compa switch -q -c feat2
+git -C compa commit -q --allow-empty -m "feat two"
+expect "push --branch feat2:r1-feat" "${S}" push --branch feat2:r1-feat compa
+same "origin has the commit as r1-feat" "$(git -C "${T}/internal/compa.git" rev-parse r1-feat)" "$(git -C compa rev-parse feat2)"
+expect_fail "the local name is not created on origin" git -C "${T}/internal/compa.git" rev-parse --verify -q refs/heads/feat2
+expect "--branch on all submodules: the one without the branch is skipped" "${S}" push -n --branch feat2:r1-feat
+log_has "compb is skipped" "compb: no local branch 'feat2'; skipping"
+log_has "compa is pushed to r1-feat" "^\\+ git -C compa push origin [0-9a-f]+:refs/heads/r1-feat"
+expect_fail "--branch with a missing local branch" "${S}" push --branch nope:r1-feat compa
+log_has "it names the branch" "no local branch 'nope'"
+expect_fail "publish: a remote branch other than the tracked one is refused" "${S}" --remote github push -n --branch feat2:r1-feat compa
+log_has "it says so" "not the tracked branch 'r1'"
+expect "pull keeps the local branch with another upstream" "${S}" pull compa
+same "the local branch is still there" "$(git -C compa rev-parse --verify -q feat2)" "$(git -C compa rev-parse feat2)"
+git -C compa switch -q r1
+git -C compa branch -q -D feat2
+
+echo "== a failed push stops everything"
+# someone else pushes to origin's r1 of compa: our commit is no longer a fast-forward
+upstream_commit "${T}/internal/compa.git" r1
+git -C compa commit -q --allow-empty -m "will be rejected"
+before_wrapper="$(git -C "${T}/internal/parent.git" rev-parse main)"
+before_b="$(git -C "${T}/internal/compb.git" rev-parse r2)"
+git -C compb commit -q --allow-empty -m "after the failed one"
+expect_fail "push stops when a component push is rejected" "${S}" push compa compb
+log_has "it names the failed command" "command failed: git -C compa push origin"
+same "the wrapper was not pushed" "$(git -C "${T}/internal/parent.git" rev-parse main)" "${before_wrapper}"
+same "the next component was not pushed" "$(git -C "${T}/internal/compb.git" rev-parse r2)" "${before_b}"
+git -C compa reset -q --hard origin/r1
+git -C compb reset -q --hard "${before_b}"
+git -C compa fetch -q origin
+git -C compa reset -q --hard origin/r1
+git -C compb reset -q --hard origin/r2 2>/dev/null || true
+
+echo "== push --force (force-with-lease)"
+git -C compa switch -q -c fb
+git -C compa commit -q --allow-empty -m "fb A"
+expect "push --branch fb:forcetest creates the remote branch" "${S}" push --branch fb:forcetest compa
+upstream_commit "${T}/internal/compa.git" forcetest
+git -C compa commit -q --allow-empty -m "fb B"
+expect_fail "a diverged push is refused without --force" "${S}" push --branch fb:forcetest compa
+expect_fail "--force refuses when the remote moved since the last fetch" "${S}" push --force --branch fb:forcetest compa
+log_has "git says the remote changed" "stale info|rejected|\\[rejected\\]"
+git -C compa fetch -q origin +refs/heads/forcetest:refs/remotes/origin/forcetest
+expect "--force after fetching overwrites the remote branch" "${S}" push --force --branch fb:forcetest compa
+same "origin has the local commit" "$(git -C "${T}/internal/compa.git" rev-parse forcetest)" "$(git -C compa rev-parse fb)"
+expect "dry run shows the lease" "${S}" -n push --force --branch fb:forcetest compa
+log_has "it shows --force-with-lease" "push --force-with-lease=refs/heads/forcetest:[0-9a-f]+ origin "
+git -C compa switch -q r1
+git -C compa branch -q -D fb
+
 echo "== pull and the local branch"
 git -C compa switch -q --detach
 git -C compa branch -q -f r1 HEAD~1
@@ -481,6 +533,12 @@ git clone -q "file://${T}/public/parent.git" "${U}"
 expect "a user gets the publish with submods_update.sh" "${U}/${UPDIR}/submods_update.sh"
 same "the user has the published component commit" "$(head_of "${U}/compa")" "${rel_compa}"
 expect "publishing again changes nothing" "${S}" --remote github push -y
+
+expect_fail "a forced publish asks even with -y (no answer: aborted)" bash -c "${S} --remote github push --force -y </dev/null"
+log_has "it says aborted" "aborted"
+expect "the forced publish with -n only prints" "${S}" --remote github push --force -n
+log_has "it shows the lease" "push --force-with-lease="
+
 
 # someone pushed to github directly: a publish must not overwrite it
 upstream_commit "${T}/public/compa.git" r1

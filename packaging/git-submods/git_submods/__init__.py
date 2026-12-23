@@ -515,39 +515,74 @@ def cmd_status(remote, names):
         say(fmt.format(comp.name, branch, cur, head, state, vs))
 
 
-def cmd_push(remote, names, yes):
+def lease_args(force, path, remote, branch):
+    """Arguments for git push: nothing, or with force, a lease that names the commit
+    this clone last saw for the remote branch (its remote-tracking branch, or "none"
+    if it has no such branch). An explicit value, because git's own lease only knows
+    the remote branches that the clone's fetch settings map."""
+    if not force:
+        return []
+    seen = out("rev-parse", "--verify", "-q", f"refs/remotes/{remote}/{branch}", cwd=path)
+    return [f"--force-with-lease=refs/heads/{branch}:{seen}"]
+
+
+def cmd_push(remote, names, yes, branch_spec=None, force=False):
     """Push each component, then this repository, to the chosen remote.
     A component on a branch: that branch. A detached component: the commit this
     repository records, to the tracked branch. To any remote but origin (a
     publish), every component must be on its tracked branch or detached, and each
     commit must already be on origin: only what was pushed there is published.
-    Pushes are never forced; git refuses anything but a fast-forward."""
+    branch_spec "LOCAL[:REMOTE]" (like git push): push the local branch LOCAL to
+    the branch REMOTE of the remote. Each submodule that has the local branch is
+    pushed; the others are skipped. Without force, git refuses anything but a
+    fast-forward. With force, it uses --force-with-lease: it overwrites the remote
+    branch only if that branch is where this clone last saw it. A publish (a remote
+    other than origin) with force always asks, even with -y."""
     selected = select(names)
     release = remote != BASE_REMOTE
     plan = []  # (component, commit, target branch, what)
+    if branch_spec:
+        local, _, rbr = branch_spec.partition(":")
+        rbr = rbr or local
+        if not local or not ok("check-ref-format", f"refs/heads/{local}") \
+                or not ok("check-ref-format", f"refs/heads/{rbr}"):
+            raise Die(f"--branch {branch_spec}: use LOCAL or LOCAL:REMOTE, two branch names")
 
     for comp in selected:
         path, branch = comp.path, comp.branch
         if not is_checked_out(path):
             say(f"{comp.name}: not checked out; skipping.")
             continue
-        cur = out("symbolic-ref", "--short", "-q", "HEAD", cwd=path)
-        if cur:
-            target, what = cur, f"branch {cur}"
-            if cur != branch:
-                if release:
-                    raise Die(f"{comp.name}: on branch '{cur}', not the tracked branch "
-                              f"'{branch}'; only the tracked branch is published")
-                say(f"WARNING: {comp.name}: pushing '{cur}', which is not the tracked "
-                    f"branch '{branch}'.")
+        if branch_spec:
+            if not ok("rev-parse", "--verify", "-q", f"refs/heads/{local}", cwd=path):
+                if len(selected) == 1:
+                    raise Die(f"{comp.name}: no local branch '{local}'")
+                say(f"{comp.name}: no local branch '{local}'; skipping.")
+                continue
+            if release and rbr != branch:
+                raise Die(f"{comp.name}: '{rbr}' is not the tracked branch '{branch}'; "
+                          "only the tracked branch is published")
+            cur = local
+            commit_id = out("rev-parse", f"refs/heads/{local}", cwd=path)
+            target, what = rbr, f"branch {local}"
         else:
-            recorded = out("rev-parse", f"HEAD:{path}")
-            head = out("rev-parse", "HEAD", cwd=path)
-            if head != recorded:
-                raise Die(f"{comp.name}: detached at {head[:9]}, but this repository records "
-                          f"{recorded[:9]}; switch to a branch, or check out the recorded commit")
-            target, what = branch, f"the recorded commit {head[:9]}"
-        commit_id = out("rev-parse", "HEAD", cwd=path)
+            cur = out("symbolic-ref", "--short", "-q", "HEAD", cwd=path)
+            if cur:
+                target, what = cur, f"branch {cur}"
+                if cur != branch:
+                    if release:
+                        raise Die(f"{comp.name}: on branch '{cur}', not the tracked branch "
+                                  f"'{branch}'; only the tracked branch is published")
+                    say(f"WARNING: {comp.name}: pushing '{cur}', which is not the tracked "
+                        f"branch '{branch}'.")
+            else:
+                recorded = out("rev-parse", f"HEAD:{path}")
+                head = out("rev-parse", "HEAD", cwd=path)
+                if head != recorded:
+                    raise Die(f"{comp.name}: detached at {head[:9]}, but this repository records "
+                              f"{recorded[:9]}; switch to a branch, or check out the recorded commit")
+                target, what = branch, f"the recorded commit {head[:9]}"
+            commit_id = out("rev-parse", "HEAD", cwd=path)
         if release and not on_a_remote(path, commit_id, BASE_REMOTE):
             raise Die(f"{comp.name}: {commit_id[:9]} is not on the remote '{BASE_REMOTE}'; "
                       f"push it to '{BASE_REMOTE}' first (git submods push {comp.name})")
@@ -582,18 +617,21 @@ def cmd_push(remote, names, yes):
                       "first (git submods push)")
         say(f"publish to '{remote}' ({repo_url}): {len(plan)} component(s) and this "
             f"repository, branch {rbranch}")
-        confirm("Continue?", yes)
+        confirm("Continue, overwriting the remote branches where they differ?"
+                if force else "Continue?", yes and not force)
 
     for comp, commit_id, target, what in plan:
         say(f"=== {comp.name}: pushing {what} to {remote}/{target} ===")
         set_component_remote(comp, remote)
-        run("push", remote, f"{commit_id}:refs/heads/{target}", cwd=comp.path)
+        flags = lease_args(force, comp.path, remote, target)
+        run("push", *flags, remote, f"{commit_id}:refs/heads/{target}", cwd=comp.path)
         # the clone fetches only the tracked branch, so git does not record the
         # pushed branch by itself; without this, pull and check would still see
         # the pushed commits as "on no remote"
         run("update-ref", f"refs/remotes/{remote}/{target}", commit_id, cwd=comp.path)
     say(f"=== this repository: pushing {rbranch} to {remote}: {repo_url} ===")
-    run("push", remote_for_url(repo_url) or repo_url, f"HEAD:refs/heads/{rbranch}")
+    rname = remote_for_url(repo_url) or remote
+    run("push", *lease_args(force, None, rname, rbranch), rname, f"HEAD:refs/heads/{rbranch}")
 
 
 def check_repo():
@@ -840,6 +878,14 @@ def parse_args(argv):
         "To any remote but origin this publishes: each component must be on its tracked\n"
         "branch or detached at the recorded commit, and every commit must already be on\n"
         "origin. The push asks first (-y skips the question, -n only prints).")
+    p.add_argument("--force", action="store_true",
+                   help="overwrite the remote branches where they differ, if they are where "
+                        "this clone last saw them (--force-with-lease). Never without asking "
+                        "for a publish")
+    p.add_argument("--branch", metavar="LOCAL[:REMOTE]",
+                   help="push the local branch LOCAL to the branch REMOTE (default: the "
+                        "same name), like git push LOCAL:REMOTE. Each submodule that "
+                        "has LOCAL is pushed; the others are skipped")
     submodules_arg(p)
     submodules_arg(command("check",
         "Look for errors and unexpected states in .gitmodules, the remotes and the\n"
@@ -925,7 +971,7 @@ def main(argv, repo_dir=None):
     elif cmd == "status":
         cmd_status(remote, args.submodules)
     elif cmd == "push":
-        cmd_push(remote, args.submodules, args.yes)
+        cmd_push(remote, args.submodules, args.yes, args.branch, args.force)
     elif cmd == "check":
         return cmd_check(args.submodules)
     return 0

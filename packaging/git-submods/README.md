@@ -57,7 +57,7 @@ In short: `pull` moves the submodules **forward** and records that as a new vers
 | Command | What it does |
 |---|---|
 | `pull [submodule...]` | Makes a new version. Moves each submodule to the newest commit of its tracked branch and records that in one commit per submodule. Leaves each submodule on its tracked branch, so you can commit in it right away. Skips a submodule that has uncommitted changes, or unpushed commits on its tracked branch. Clones submodules that are not present yet, fetching only the tracked branch. |
-| `push [-n] [-y] [submodule...]` | Pushes each submodule, then this repository, to `--remote` (default `origin`). A submodule on a branch: that branch. A submodule on a detached HEAD: the commit this repository records, to its tracked branch. Never forced. Pushing to any remote other than `origin` is a publish: see [Publishing](#publishing). |
+| `push [-n] [-y] [--branch LOCAL[:REMOTE]] [submodule...]` | Pushes each submodule, then this repository, to `--remote` (default `origin`). A submodule on a branch: that branch. A submodule on a detached HEAD: the commit this repository records, to its tracked branch. `--branch feat:r1-feat` pushes the local branch `feat` to `r1-feat` on the remote, like `git push feat:r1-feat`. Each submodule that has `feat` is pushed; the others are skipped. Never forced, unless `--force`: see below. Pushing to any remote other than `origin` is a publish: see [Publishing](#publishing). |
 | `status [submodule...]` | Shows the tracked branch, current branch, commit, local changes, and ahead or behind. |
 | `check [submodule...]` | Looks for errors in `.gitmodules`, the remotes and the submodules. Read-only, no network access: ahead and behind are compared with the last fetch. Exits with 1 if it finds errors. |
 | `add <name> <branch> [--path P] [--repo R]` | Adds a submodule to `.gitmodules` and pulls it. `--path` is its folder (default: the name); `--repo` is its repository name on the remotes (default: the name). Checks that the branch exists before writing anything. |
@@ -86,6 +86,12 @@ Put them before the command, for example `git submods --remote github update`. T
 - **url:** relative (`../<repo>.git`), so git resolves it against the remote this repository was cloned from. An absolute url is an error in `check`: it would only work for the clone that wrote it.
 - **branch:** the tracked branch. `pull` and `push` use it.
 - **depth:** optional, `depth = N` makes clones and fetches download only the last N commits.
+
+## Forcing a push
+
+`push --force` overwrites a remote branch whose history differs from the local one. It uses git's `--force-with-lease`, with the commit this clone last fetched as the expected value: if someone pushed to that branch since, git refuses. Fetch first to update what is expected. Without `--force`, a non-fast-forward push is refused.
+
+A forced publish to a remote other than `origin` always asks, even with `-y`.
 
 ## Publishing
 
