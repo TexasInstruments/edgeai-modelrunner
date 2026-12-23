@@ -45,10 +45,10 @@ Each component is a self-contained folder with its own documentation.
 
 | Component | Purpose | What you get |
 |---|---|---|
-| 🏪 **[edgeai-modelhub](edgeai-modelhub)**<br/>⭐ *recommended* | Recent pre-trained models | State-of-the-art vision models (YOLO, DETR, RT-DETR, RF-DETR, DEIM, ViT, ConvNeXt, DINO, DINOv2 and more). Each has a `prepare_model.py` export script and a ready-made compile config. LLM, VLM and VLA models are being added. |
-| 🦁 **[edgeai-modelzoo](edgeai-modelzoo)** | Ready-to-use vision models - contains older/legacy models | Classification, detection, segmentation, depth estimation, 3D detection models, including TI-trained *lite* models. |
-| 🛠️ **[edgeai-modeloptimizer](edgeai-modeloptimizer)** | Model optimization | 💬 **[edgeai-modeloptimizer/lmopt](edgeai-modeloptimizer/lmopt)**: exports LLMs, VLMs and VLAs from HuggingFace to TIDL-compatible ONNX, with 4-bit weight and FP8 activation quantization.<br/>🔥 **[edgeai-modeloptimizer/torchmodelopt](edgeai-modeloptimizer/torchmodelopt)**: quantization, sparsity and distillation for your own PyTorch training code. |
-| ⚙️ **[edgeai-tidlrunner](edgeai-tidlrunner)** | Compile, benchmark, run | The `tidlrunner-cli` tool, built on [edgeai-tidl-tools](https://github.com/TexasInstruments/edgeai-tidl-tools). Compiles models, runs inference and accuracy evaluation on PC or EVM, benchmarks them, and inspects compiled models. Also evaluates LLMs and VLMs and runs chat demos with them. |
+| 🏪 **[edgeai-modelhub](https://github.com/TexasInstruments/edgeai-modelhub/tree/r11.2.16)**<br/>⭐ *recommended* | Recent pre-trained models | State-of-the-art vision models (YOLO, DETR, RT-DETR, RF-DETR, DEIM, ViT, ConvNeXt, DINO, DINOv2 and more). Each has a `prepare_model.py` export script and a ready-made compile config. LLM, VLM and VLA models are being added. |
+| 🦁 **[edgeai-modelzoo](https://github.com/TexasInstruments/edgeai-modelzoo/tree/r11.2.16)** | Ready-to-use vision models - contains older/legacy models | Classification, detection, segmentation, depth estimation, 3D detection models, including TI-trained *lite* models. |
+| 🛠️ **[edgeai-modeloptimizer](https://github.com/TexasInstruments/edgeai-modeloptimizer/tree/r11.2.16)** | Model optimization | 💬 **[edgeai-modeloptimizer/lmopt](https://github.com/TexasInstruments/edgeai-modeloptimizer/tree/r11.2.16/lmopt)**: exports LLMs, VLMs and VLAs from HuggingFace to TIDL-compatible ONNX, with 4-bit weight and FP8 activation quantization.<br/>🔥 **[edgeai-modeloptimizer/torchmodelopt](https://github.com/TexasInstruments/edgeai-modeloptimizer/tree/r11.2.16/torchmodelopt)**: quantization, sparsity and distillation for your own PyTorch training code. |
+| ⚙️ **[edgeai-tidlrunner](https://github.com/TexasInstruments/edgeai-tidlrunner/tree/r11.2.16)** | Compile, benchmark, run | The `tidlrunner-cli` tool, built on [edgeai-tidl-tools](https://github.com/TexasInstruments/edgeai-tidl-tools). Compiles models, runs inference and accuracy evaluation on PC or EVM, benchmarks them, and inspects compiled models. Also evaluates LLMs and VLMs and runs chat demos with them. |
 
 ---
 
@@ -125,7 +125,7 @@ python prepare_model.py --model <variant>
 ### 2 · Install edgeai-tidlrunner on the PC
 
 > [!IMPORTANT]
-> **Use a separate Python environment for edgeai-tidlrunner.** It does not share an environment with edgeai-modelhub or edgeai-modeloptimizer, and it needs Python 3.10. See the [setup guide](edgeai-tidlrunner/tidlrunner/docs/setup.md#python-environment).
+> **Use a separate Python environment for edgeai-tidlrunner.** It does not share an environment with edgeai-modelhub or edgeai-modeloptimizer, and it needs Python 3.10. See the [setup guide](https://github.com/TexasInstruments/edgeai-tidlrunner/blob/r11.2.16/tidlrunner/docs/setup.md#python-environment).
 
 Create and activate the environment first, for example with pyenv, then run the setup script:
 
@@ -139,7 +139,7 @@ cd edgeai-tidlrunner
 ```
 
 > [!IMPORTANT]
-> **Compiled artifacts run only with the same tidl-tools version they were compiled with.** Each release branch is tied to one tidl-tools version, which must match the SDK on your EVM. Read the [setup guide](edgeai-tidlrunner/tidlrunner/docs/setup.md#version-compatibility-important-information) before you install anything.
+> **Compiled artifacts run only with the same tidl-tools version they were compiled with.** Each release branch is tied to one tidl-tools version, which must match the SDK on your EVM. Read the [setup guide](https://github.com/TexasInstruments/edgeai-tidlrunner/blob/r11.2.16/tidlrunner/docs/setup.md#version-compatibility-important-information) before you install anything.
 
 ### 3 · Compile and validate on the PC
 
@@ -151,9 +151,9 @@ tidlrunner-cli infer   --target_device <device> --config_path /path/to/<model>_c
 ```
 
 #### Notes
-- See example config files given in [edgeai-tidlrunner/data/configs/samples/models](./edgeai-tidlrunner/data/configs/samples/models/), [edgeai-tidlrunner/data/configs/modelzoo/models](./edgeai-tidlrunner/data/configs/modelzoo/models/) and [edgeai-modelhub/models](./edgeai-modelhub/models/)
+- See example config files given in [edgeai-tidlrunner/data/configs/samples/models](https://github.com/TexasInstruments/edgeai-tidlrunner/tree/r11.2.16/data/configs/samples/models), [edgeai-tidlrunner/data/configs/modelzoo/models](https://github.com/TexasInstruments/edgeai-tidlrunner/tree/r11.2.16/data/configs/modelzoo/models) and [edgeai-modelhub/models](https://github.com/TexasInstruments/edgeai-modelhub/tree/r11.2.16/models)
 - To check quickly whether any ONNX model compiles, run `tidlrunner-cli compile --model_path /path/to/model.onnx --target_device AM62A`. This uses random calibration data, so the outputs may not be as expected and are not suitable for measuring accuracy. It is still useful to see how the model compiles (for example, how many subgraphs it has) and to measure inference time on the device.
-- For correct outputs, use a config file with suitable input dataset or dataloader settings. See the [user guide](edgeai-tidlrunner/tidlrunner/docs/user_guide.md) and the [options reference](edgeai-tidlrunner/tidlrunner/docs/options.md).
+- For correct outputs, use a config file with suitable input dataset or dataloader settings. See the [user guide](https://github.com/TexasInstruments/edgeai-tidlrunner/blob/r11.2.16/tidlrunner/docs/user_guide.md) and the [options reference](https://github.com/TexasInstruments/edgeai-tidlrunner/blob/r11.2.16/tidlrunner/docs/options.md).
 
 ### 4 · Infer and benchmark on the EVM
 
@@ -163,7 +163,7 @@ Install edgeai-tidlrunner on the EVM with `./setup_runner_evm.sh`, and make the 
 tidlrunner-cli infer --target_device <device> --config_path /path/to/<model>_config.yaml --display_benchmark
 ```
 
-See [Running on EVM](edgeai-tidlrunner/tidlrunner/docs/running_on_evm.md) for the details.
+See [Running on EVM](https://github.com/TexasInstruments/edgeai-tidlrunner/blob/r11.2.16/tidlrunner/docs/running_on_evm.md) for the details.
 
 ### 5 · Deploy in your application
 
@@ -231,12 +231,12 @@ Where the agent files are:
 
 | Topic | Where to look |
 |---|---|
-| Setup and version compatibility | [Setup guide](edgeai-tidlrunner/tidlrunner/docs/setup.md) |
-| Compiling, running and benchmarking models | [User guide](edgeai-tidlrunner/tidlrunner/docs/user_guide.md) · [Options](edgeai-tidlrunner/tidlrunner/docs/options.md) · [Running on EVM](edgeai-tidlrunner/tidlrunner/docs/running_on_evm.md) |
-| Troubleshooting | [tidlrunner FAQ](edgeai-tidlrunner/tidlrunner/docs/faq.md) · [edgeai-tidl-tools FAQ](https://github.com/TexasInstruments/edgeai-tidl-tools/blob/master/docs/faq.md) |
-| Model catalogs | [edgeai-modelhub](edgeai-modelhub/README.md) · [edgeai-modelzoo](edgeai-modelzoo/README.md) |
-| Language model export and quantization | [edgeai-modeloptimizer/lmopt](edgeai-modeloptimizer/lmopt/README.md) |
-| PyTorch model optimization | [edgeai-modeloptimizer/torchmodelopt](edgeai-modeloptimizer/torchmodelopt/README.md) |
+| Setup and version compatibility | [Setup guide](https://github.com/TexasInstruments/edgeai-tidlrunner/blob/r11.2.16/tidlrunner/docs/setup.md) |
+| Compiling, running and benchmarking models | [User guide](https://github.com/TexasInstruments/edgeai-tidlrunner/blob/r11.2.16/tidlrunner/docs/user_guide.md) · [Options](https://github.com/TexasInstruments/edgeai-tidlrunner/blob/r11.2.16/tidlrunner/docs/options.md) · [Running on EVM](https://github.com/TexasInstruments/edgeai-tidlrunner/blob/r11.2.16/tidlrunner/docs/running_on_evm.md) |
+| Troubleshooting | [tidlrunner FAQ](https://github.com/TexasInstruments/edgeai-tidlrunner/blob/r11.2.16/tidlrunner/docs/faq.md) · [edgeai-tidl-tools FAQ](https://github.com/TexasInstruments/edgeai-tidl-tools/blob/master/docs/faq.md) |
+| Model catalogs | [edgeai-modelhub](https://github.com/TexasInstruments/edgeai-modelhub/blob/r11.2.16/README.md) · [edgeai-modelzoo](https://github.com/TexasInstruments/edgeai-modelzoo/blob/r11.2.16/README.md) |
+| Language model export and quantization | [edgeai-modeloptimizer/lmopt](https://github.com/TexasInstruments/edgeai-modeloptimizer/blob/r11.2.16/lmopt/README.md) |
+| PyTorch model optimization | [edgeai-modeloptimizer/torchmodelopt](https://github.com/TexasInstruments/edgeai-modeloptimizer/blob/r11.2.16/torchmodelopt/README.md) |
 | TIDL internals and supported operators | [edgeai-tidl-tools](https://github.com/TexasInstruments/edgeai-tidl-tools) |
 | Using an AI agent for the BYOM flow | [AGENTS.md](AGENTS.md) · [.agents/skills](.agents/skills/) |
 
@@ -244,7 +244,7 @@ Where the agent files are:
 ## Miscllaneous
 
 - This repository uses git submodule - we have a small git tool to manage the changes between internal and external repositories. See it here [packaging/git-submods](./packaging/git-submods)
-- To make changes in the components and publish them, see [packaging/README.md](packaging/README.md).
+- To make changes in the components and publish them, see [packaging/README.md](packaging/README.md). For each release, follow [packaging/CHECKLIST.md](packaging/CHECKLIST.md).
 
 ---
 
