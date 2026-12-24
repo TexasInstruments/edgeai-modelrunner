@@ -33,7 +33,7 @@ On any error, use `byom-troubleshoot`.
 
 ## 3. Guardrails that apply to every stage
 
-- **Version match.** This branch (`r11.2.16`) installs tidl-tools `11_02_16_00`. Artifacts run only on an SDK with the same tidl-tools version (at minimum the same first two numbers, 11.2). If the user's SDK differs, stop and resolve this first (see `byom-setup`).
+- **Version match.** This branch (`r11.2.20`) installs tidl-tools `11_02_20_00`. Artifacts run only on an SDK with the same tidl-tools version (at minimum the same first two numbers, 11.2). If the user's SDK differs, stop and resolve this first (see `byom-setup`).
 - **Device match.** Compile with the same `--target_device` as the EVM. Artifacts are device-specific.
 - **Separate Python environments.** edgeai-tidlrunner uses its own environment (Python 3.10). edgeai-modelhub and edgeai-modeloptimizer use different ones. Never install them into the same environment.
 - **Random calibration data is not accuracy.** A compile with only `--model_path` is useful to check that a model compiles, to count subgraphs and to measure latency. It does not give usable outputs or accuracy.

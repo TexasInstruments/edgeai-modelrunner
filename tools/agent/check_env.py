@@ -7,7 +7,7 @@ installed per device. Optionally checks them against the SDK version on the EVM.
 
 Usage (from the repository root):
     python tools/agent/check_env.py
-    python tools/agent/check_env.py --device AM62A --sdk 11.2
+    python tools/agent/check_env.py --device AM62A --sdk 11.2.20
     python tools/agent/check_env.py --json
 
 Uses only the Python standard library.
@@ -106,7 +106,7 @@ def active_env():
 def main():
     parser = argparse.ArgumentParser(description=__doc__, formatter_class=argparse.RawDescriptionHelpFormatter)
     parser.add_argument('--device', help='target device, e.g. AM62A')
-    parser.add_argument('--sdk', help='SDK / tidl-tools version on the EVM, e.g. 11.2 or 11.2.16')
+    parser.add_argument('--sdk', help='SDK / tidl-tools version on the EVM, e.g. 11.2.20')
     parser.add_argument('--json', action='store_true', help='print machine-readable JSON')
     args = parser.parse_args()
 

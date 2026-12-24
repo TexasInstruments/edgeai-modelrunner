@@ -24,7 +24,7 @@ Agents without skill support should read `.agents/skills/byom/SKILL.md` first an
 
 1. **Do not edit files inside the component folders** (`edgeai-*`) unless the user asks. They are git subrepos synced from upstream with `packaging/git_subrepo_sync.sh`; local edits get overwritten or pushed upstream. Never edit or delete their `.gitrepo` files.
 2. **One Python environment per component.** edgeai-tidlrunner needs its own environment with Python 3.10. edgeai-modelhub and edgeai-modeloptimizer use separate environments. Never install them together.
-3. **Version match.** This branch (`r11.2.16`) uses tidl-tools `11_02_16_00`. Compiled artifacts run only on an EVM SDK with the matching tidl-tools version and on the device they were compiled for (`--target_device`).
+3. **Version match.** This branch (`r11.2.20`) uses tidl-tools `11_02_20_00`. Compiled artifacts run only on an EVM SDK with the matching tidl-tools version and on the device they were compiled for (`--target_device`).
 4. **Random calibration is not accuracy.** `tidlrunner-cli compile --model_path ...` without a config calibrates on random data. It is fine to check compilation and latency, not to report accuracy.
 5. **PC timing is not real.** Report latency and FPS only from runs on the EVM.
 6. **Ask the user first** before large downloads (datasets, checkpoints), long multi-model compiles, installing packages or Python versions, `sudo`, SSH or copying to an EVM, NFS changes, and posting anything to an external site.

@@ -19,7 +19,7 @@ The compile log also prints a `[Version Summary]` table with the TIDL Tools and 
 
 ## 2. Version compatibility (check before installing)
 
-- Each branch is tied to one tidl-tools version. `r11.2.16` → `11_02_16_00`. `r11.2` → `11_02_04_00`.
+- Each branch is tied to one tidl-tools version. `r11.2.20` → `11_02_20_00`.
 - The tidl-tools version used to compile must match the SDK on the EVM. Ask the user for the SDK version if unknown.
 - If they differ, the preferred fix is to use the matching branch of this repository. As an alternative, `TIDL_TOOLS_VERSION="X.Y" ./setup_runner_pc.sh` installs another version, but this may not work for every version. A firmware update on the device is the other option.
 
