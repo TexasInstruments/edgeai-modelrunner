@@ -1,16 +1,16 @@
 [submodule "edgeai-tidlrunner"]
 	path = edgeai-tidlrunner
 	url = ../edgeai-tidlrunner.git
-	branch = r11.2.16
+	branch = r11.2.20
 [submodule "edgeai-modelzoo"]
 	path = edgeai-modelzoo
 	url = ../edgeai-modelzoo.git
-	branch = r11.2.16
+	branch = r11.2.20
 [submodule "edgeai-modelhub"]
 	path = edgeai-modelhub
 	url = ../edgeai-modelhub.git
-	branch = r11.2.16
+	branch = r11.2.20
 [submodule "edgeai-modeloptimizer"]
 	path = edgeai-modeloptimizer
 	url = ../edgeai-modeloptimizer.git
-	branch = r11.2.16
+	branch = r11.2.20
