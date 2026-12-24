@@ -559,8 +559,8 @@ def cmd_push(remote, names, yes, branch_spec=None, force=False):
                     raise Die(f"{comp.name}: no local branch '{local}'")
                 say(f"{comp.name}: no local branch '{local}'; skipping.")
                 continue
-            if release and rbr != branch:
-                raise Die(f"{comp.name}: '{rbr}' is not the tracked branch '{branch}'; "
+            if release and local != branch:
+                raise Die(f"{comp.name}: '{local}' is not the tracked branch '{branch}'; "
                           "only the tracked branch is published")
             cur = local
             commit_id = out("rev-parse", f"refs/heads/{local}", cwd=path)
