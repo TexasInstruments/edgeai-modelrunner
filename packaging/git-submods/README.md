@@ -80,7 +80,7 @@ Put them before the command, for example `git submods --remote github update`. T
 [submodule "edgeai-tidlrunner"]
     path = edgeai-tidlrunner
     url = ../edgeai-tidlrunner.git
-    branch = r11.2.16
+    branch = r11.2.20
 ```
 
 - **url:** relative (`../<repo>.git`), so git resolves it against the remote this repository was cloned from. An absolute url is an error in `check`: it would only work for the clone that wrote it.

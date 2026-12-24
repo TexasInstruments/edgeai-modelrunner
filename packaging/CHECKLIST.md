@@ -13,7 +13,7 @@ For each release:
 - [ ] **Branch, if this release moves to a new branch.** `./packaging/submods.sh set-branch <branch>`. Skip if the branch stays the same.
 - [ ] **Release name in the files.** Replace the release branch and version everywhere they appear:
   - the badge in [README.md](../README.md) (`release-<version>`);
-  - the component links in [README.md](../README.md): `grep -n r11.2.16 README.md` shows each one, and `sed -i 's/r11\.2\.16/<new branch>/g' README.md` changes them all;
+  - the component links in [README.md](../README.md): `grep -n r11.2.20 README.md` shows each one, and `sed -i 's/r11\.2\.20/<new branch>/g' README.md` changes them all;
   - [AGENTS.md](../AGENTS.md), rule 3 (branch and tidl-tools version).
 - [ ] **Changelog.** Add the release to [CHANGELOG.md](../CHANGELOG.md).
 - [ ] **No internal address in published files.** `git grep -n -i bitbucket` finds nothing in the files that are published.
@@ -24,4 +24,3 @@ For each release:
   - `git clone --recurse-submodules https://github.com/TexasInstruments/edgeai-modelrunner.git`
   - `./packaging/submods_update.sh` in that clone reports no errors.
 
-Known open item: older commits, for example 0f75925, still contain the internal address. Removing it means rewriting history, which needs a decision before the first public push. Ask before doing it.
