@@ -47,7 +47,7 @@ Each component is a self-contained folder with its own documentation.
 |---|---|---|
 | 🏪 **[edgeai-modelhub](https://github.com/TexasInstruments/edgeai-modelhub/tree/r11.2.16)**<br/>⭐ *recommended* | Recent pre-trained models | State-of-the-art vision models (YOLO, DETR, RT-DETR, RF-DETR, DEIM, ViT, ConvNeXt, DINO, DINOv2 and more). Each has a `prepare_model.py` export script and a ready-made compile config. LLM, VLM and VLA models are being added. |
 | 🦁 **[edgeai-modelzoo](https://github.com/TexasInstruments/edgeai-modelzoo/tree/r11.2.16)** | Ready-to-use vision models - contains older/legacy models | Classification, detection, segmentation, depth estimation, 3D detection models, including TI-trained *lite* models. |
-| 🛠️ **[edgeai-modeloptimizer](https://github.com/TexasInstruments/edgeai-modeloptimizer/tree/r11.2.16)** | Model optimization | 🔥 **[edgeai-modeloptimizer/torchmodelopt](https://github.com/TexasInstruments/edgeai-modeloptimizer/tree/r11.2.16/torchmodelopt)**: quantization, sparsity and distillation for your own PyTorch training code. |
+| 🛠️ **[edgeai-modeloptimizer](https://github.com/TexasInstruments/edgeai-modeloptimizer/tree/r11.2.16)** | Model optimization | 🔥 **[edgeai-modeloptimizer/nnopt](https://github.com/TexasInstruments/edgeai-modeloptimizer/tree/r11.2.16/nnopt)**: quantization, sparsity and distillation for your own PyTorch training code. |
 | ⚙️ **[edgeai-tidlrunner](https://github.com/TexasInstruments/edgeai-tidlrunner/tree/r11.2.16)** | Compile, benchmark, run | The `tidlrunner-cli` tool, built on [edgeai-tidl-tools](https://github.com/TexasInstruments/edgeai-tidl-tools). Compiles models, runs inference and accuracy evaluation on PC or EVM, benchmarks them, and inspects compiled models. Also evaluates LLMs and VLMs and runs chat demos with them. |
 
 ---
@@ -89,18 +89,27 @@ git clone --recurse-submodules https://github.com/TexasInstruments/edgeai-modelr
 cd edgeai-modelrunner
 ```
 
-To update to the latest version later, run [submods_update.sh](packaging/submods_update.sh) from the repository. A plain `git pull` updates only this repository, not the components:
+To update to the latest version later, pull this repository, then update the submodules to the commits it records:
 
 ```bash
-./packaging/submods_update.sh
+git pull
+git submodule update --init --recursive
 ```
 
-It pulls this repository from `origin`, then moves every component to the commit that this repository records, also fetched from `origin`. If you already cloned without `--recurse-submodules`, `./packaging/submods_update.sh` also fetches the missing components.
+A plain `git pull` updates only this repository, not the components. If you cloned without `--recurse-submodules`, fetch the missing components with:
 
-`./packaging/submods_update.sh --no-pull` updates only the components, to match a version you checked out yourself, for example a release tag. Run `./packaging/submods_update.sh --help` for details.
+```bash
+git submodule update --init --recursive
+```
+
+To move every submodule to the newest commit of its tracked branch instead of the commit this repository records:
+
+```bash
+git submodule update --remote --recursive
+```
 
 > [!NOTE]
-> If you have changed files or made commits inside a component, `submods_update.sh` stops and lists them without changing anything. Commit, stash or discard that work first.
+> If you have changed files or made commits inside a component, `git submodule update` stops and lists them without changing anything. Commit, stash or discard that work first.
 
 ---
 
@@ -112,7 +121,7 @@ It pulls this repository from `origin`, then moves every component to the commit
 |---|---|
 | No model yet | Pick one from **edgeai-modelhub** (run its `prepare_model.py`) or **edgeai-modelzoo** (use it as is). |
 | A HuggingFace LLM, VLM or VLA | Not yet supported in this release. |
-| Your own PyTorch model | Optimize it with **edgeai-modeloptimizer/torchmodelopt** (optional), then export it to ONNX. |
+| Your own PyTorch model | Optimize it with **edgeai-modeloptimizer/nnopt** (optional), then export it to ONNX. |
 | An ONNX or TFLite model | Go straight to step 2. |
 
 Example with edgeai-modelhub, which ships a ready-made compile config for each model:
@@ -235,7 +244,7 @@ Where the agent files are:
 | Compiling, running and benchmarking models | [User guide](https://github.com/TexasInstruments/edgeai-tidlrunner/blob/r11.2.16/tidlrunner/docs/user_guide.md) · [Options](https://github.com/TexasInstruments/edgeai-tidlrunner/blob/r11.2.16/tidlrunner/docs/options.md) · [Running on EVM](https://github.com/TexasInstruments/edgeai-tidlrunner/blob/r11.2.16/tidlrunner/docs/running_on_evm.md) |
 | Troubleshooting | [tidlrunner FAQ](https://github.com/TexasInstruments/edgeai-tidlrunner/blob/r11.2.16/tidlrunner/docs/faq.md) · [edgeai-tidl-tools FAQ](https://github.com/TexasInstruments/edgeai-tidl-tools/blob/master/docs/faq.md) |
 | Model catalogs | [edgeai-modelhub](https://github.com/TexasInstruments/edgeai-modelhub/blob/r11.2.16/README.md) · [edgeai-modelzoo](https://github.com/TexasInstruments/edgeai-modelzoo/blob/r11.2.16/README.md) |
-| PyTorch model optimization | [edgeai-modeloptimizer/torchmodelopt](https://github.com/TexasInstruments/edgeai-modeloptimizer/blob/r11.2.16/torchmodelopt/README.md) |
+| PyTorch model optimization | [edgeai-modeloptimizer/nnopt](https://github.com/TexasInstruments/edgeai-modeloptimizer/blob/r11.2.16/nnopt/README.md) |
 | TIDL internals and supported operators | [edgeai-tidl-tools](https://github.com/TexasInstruments/edgeai-tidl-tools) |
 | Using an AI agent for the BYOM flow | [AGENTS.md](AGENTS.md) · [.agents/skills](.agents/skills/) |
 
