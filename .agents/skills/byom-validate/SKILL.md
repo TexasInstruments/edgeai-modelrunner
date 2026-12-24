@@ -1,6 +1,6 @@
 ---
 name: byom-validate
-description: Validate a compiled TIDL model on PC host emulation - compare float and TIDL outputs, measure accuracy with tidlrunner-cli evaluate, find the layers that lose accuracy with tidlrunner-cli inspect, and tune quantization (16-bit layers, mixed precision, calibration). Use when checking that outputs are correct, when accuracy is lower than expected, or before moving a model to the EVM.
+description: Validate a compiled TIDL model on PC host emulation - compare float and TIDL outputs, measure accuracy with tidlrunner-cli evaluate, find the layers that lose accuracy with tidlrunner-cli inspect, and tune quantization. Use when checking that outputs are correct, when accuracy is lower than expected, or before moving a model to the EVM.
 ---
 
 # BYOM: validate on PC
@@ -59,7 +59,7 @@ Then try, in this order, re-compiling each time with a new `--run_label`:
 3. **Automatic mixed precision**: `--mixed_precision_mode 1`.
 4. **Calibration method**: `--accuracy_level` (0, 1 default, 2). For transformers, `--enable_tfr_optimization`.
 5. **Whole model in 16-bit**: `--tensor_bits 16`, as a reference for the best reachable accuracy.
-6. **Quantization-aware training** with torchmodelopt, or a pre-quantized QDQ model (`--prequantized_model`), if PTQ is not enough.
+6. **Quantization-aware training** with nnopt, or a pre-quantized QDQ model (`--prequantized_model`), if PTQ is not enough.
 
 Report the accuracy and the speed cost of each change in a small table.
 

@@ -1,6 +1,6 @@
 ---
 name: byom
-description: Entry point for the end-to-end Bring Your Own Model (BYOM) flow on TI MPUs with the C7x NPU. Use when the user wants to run, compile, benchmark or deploy a model (ONNX, TFLite, PyTorch, HuggingFace LLM/VLM/VLA, or a modelhub/modelzoo model) on a TI device such as AM62A, AM67A, AM68A, AM69A, TDA4VM, or asks "how do I get my model running on TI hardware".
+description: Entry point for the end-to-end Bring Your Own Model (BYOM) flow on TI MPUs with the C7x NPU. Use when the user wants to run, compile, benchmark or deploy a model on a TI device, or asks "how do I get my model running on TI hardware".
 ---
 
 # BYOM: end-to-end flow
@@ -23,10 +23,10 @@ Then run `python tools/agent/check_env.py --device <DEVICE> --sdk <SDK>` from th
 
 | Model source | Route |
 |---|---|
-| edgeai-modelhub model | `byom-setup` → `byom-prepare-model` (runs `prepare_model.py`; config already exists) → `byom-compile` → `byom-validate` → `byom-evm` |
-| edgeai-modelzoo model | `byom-setup` → `byom-compile` with configs in `edgeai-tidlrunner/data/configs/modelzoo` (or the pre-compiled artifacts in `edgeai-modelzoo/modelartifacts`) → `byom-evm` |
+| edgeai-modelhub model | `byom-setup` → `byom-prepare-model` → `byom-compile` → `byom-validate` → `byom-evm` |
+| edgeai-modelzoo model | `byom-setup` → `byom-compile` (configs in `edgeai-tidlrunner/data/configs/modelzoo`, or pre-compiled artifacts in `edgeai-modelzoo/modelartifacts`) → `byom-evm` |
 | ONNX / TFLite file | `byom-setup` → `byom-config` → `byom-compile` → `byom-validate` → `byom-evm` |
-| PyTorch model | `byom-prepare-model` (export to ONNX, optional torchmodelopt) → then as ONNX |
+| PyTorch model | `byom-prepare-model` (export to ONNX, optional nnopt) → then as ONNX |
 | HuggingFace LLM / VLM / VLA | Not yet supported in this release (see `byom-prepare-model`) |
 
 On any error, use `byom-troubleshoot`.
@@ -46,7 +46,7 @@ Keep a short running summary for the user: model, device, SDK, environment, conf
 
 ## 5. Python environment guidance
 
-Use a separate Python environment for edgeai-tidlrunner. It does not share an environment with edgeai-modelhub or edgeai-modeloptimizer, and it has its own Python version requirement. 
+Use a separate Python environment for edgeai-tidlrunner. It does not share an environment with edgeai-modelhub or edgeai-modeloptimizer, and it has its own Python version requirement.
 
 See the [setup guide](edgeai-tidlrunner/tidlrunner/docs/setup.md#python-environment).
 

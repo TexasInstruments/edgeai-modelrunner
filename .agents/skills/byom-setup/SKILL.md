@@ -22,7 +22,8 @@ The compile log also prints a `[Version Summary]` table with the TIDL Tools and 
 - Each branch is tied to one tidl-tools version. `r11.2.16` → `11_02_16_00`. `r11.2` → `11_02_04_00`.
 - The tidl-tools version used to compile must match the SDK on the EVM. Ask the user for the SDK version if unknown.
 - If they differ, the preferred fix is to use the matching branch of this repository. As an alternative, `TIDL_TOOLS_VERSION="X.Y" ./setup_runner_pc.sh` installs another version, but this may not work for every version. A firmware update on the device is the other option.
-- Details: `edgeai-tidlrunner/tidlrunner/docs/setup.md` (sections "Branching and versioning strategy" and "Version compatibility") and the [compatibility table](https://github.com/TexasInstruments/edgeai-tidl-tools/blob/master/docs/sdk_version_compatibility_table.md).
+
+Details: `edgeai-tidlrunner/tidlrunner/docs/setup.md` (sections "Branching and versioning strategy" and "Version compatibility") and the [compatibility table](https://github.com/TexasInstruments/edgeai-tidl-tools/blob/master/docs/sdk_version_compatibility_table.md).
 
 ## 3. Create the environments
 
@@ -32,7 +33,7 @@ Use one environment per component. The docs are tested with pyenv; venv or conda
 |---|---|---|
 | `tidlrunner` | 3.10 (required by tidl-tools on PC) | compile, infer, evaluate, inspect |
 | `modelhub` | per the model's README | `prepare_model.py` |
-| `torchmodelopt` | ≥ 3.7 | PyTorch quantization, sparsity, distillation |
+| `nnopt` | ≥ 3.7 | PyTorch quantization, sparsity, distillation |
 
 Example for tidlrunner (ask before installing Python versions):
 
@@ -65,3 +66,5 @@ tidlrunner-cli help
 ```
 
 Then report: environment, Python version, tidl-tools version, devices installed, and whether it matches the user's SDK.
+
+Reference: `edgeai-tidlrunner/tidlrunner/docs/setup.md`.

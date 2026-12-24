@@ -1,6 +1,6 @@
 ---
 name: byom-prepare-model
-description: Prepare a model for TIDL compilation - run a modelhub prepare_model.py, export a PyTorch model to ONNX, or optimize it with torchmodelopt. Use when the user has a model that is not yet an ONNX or TFLite file ready for compilation.
+description: Prepare a model for TIDL compilation - run a modelhub prepare_model.py, export a PyTorch model to ONNX, or optimize it with nnopt. Use when the user has a model that is not yet an ONNX or TFLite file ready for compilation.
 ---
 
 # BYOM: prepare a model
@@ -12,24 +12,22 @@ The output of this stage is an ONNX (or TFLite) model with static shapes. ONNX o
 
 ## A. edgeai-modelhub model
 
-Use the `modelhub` environment, not the tidlrunner one.
+Use the `modelhub` environment, not the tidlrunner one. See the model's own README in `edgeai-modelhub/models/vision/<task>/<model>/`.
 
 ```bash
 cd edgeai-modelhub/models/vision/<task>/<model>/
 cat README.md                                 # requirements, variants, validated devices
 python prepare_model.py --list-models         # variants and local status
 python prepare_model.py --model <variant>     # downloads / exports the ONNX
-python prepare_model.py --model <variant> --verify --num-val-images 500   # optional float accuracy check (needs COCO etc.)
+python prepare_model.py --model <variant> --verify --num-val-images 500   # optional float accuracy check
 ```
 
-- The folder has a ready-made `<variant>_config.yaml`. Use it as `--config_path` in `byom-compile`. Skip `byom-config`.
-- Some variants have no config (the model README says so). Treat those as a plain ONNX model.
-- Check the model license in its README before the user ships it.
+The folder has a ready-made `<variant>_config.yaml`. Use it as `--config_path` in `byom-compile`; skip `byom-config`. Some variants have no config (the model README says so) — treat those as a plain ONNX model. Check the model license in its README before the user ships it.
 
 ## B. Your own PyTorch model
 
-1. Optional: optimize it with `edgeai-modeloptimizer/torchmodelopt` (quantization, sparsity, distillation in the training code). See `edgeai-modeloptimizer/torchmodelopt/README.md` and `edgeai_torchmodelopt/pt2e/`. This changes the training code, so confirm with the user first.
-2. Export to ONNX with **static shapes** (fixed batch size and input size):
+1. Optional: optimize it with `edgeai-modeloptimizer/nnopt` (quantization, sparsity, distillation). See `edgeai-modeloptimizer/nnopt/README.md`. This changes the training code, so confirm with the user first.
+2. Export to ONNX with static shapes (fixed batch size and input size):
 
 ```python
 model.eval()

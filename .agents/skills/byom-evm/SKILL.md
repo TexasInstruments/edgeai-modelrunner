@@ -50,7 +50,7 @@ On the EVM, from `/opt/edgeai-tidlrunner`, with the same config or model path us
 
 ```bash
 tidlrunner-cli infer --target_device <DEVICE> --config_path <config.yaml> --display_benchmark
-tidlrunner-cli evaluate --target_device <DEVICE> --config_path <config.yaml>          # accuracy on device
+tidlrunner-cli evaluate --target_device <DEVICE> --config_path <config.yaml          # accuracy on device
 tidlrunner-cli infer --target_device <DEVICE> --model_path <model.onnx> --data_name random_dataloader --display_benchmark   # latency only
 ```
 

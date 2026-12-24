@@ -1,6 +1,6 @@
 ---
 name: byom-config
-description: Write an edgeai-tidlrunner config YAML for a user's ONNX or TFLite model - preprocessing (resize, crop, mean, scale, layout), dataloader and calibration data, task type, detection meta-architecture and postprocessing. Use when a model has no config yet, when outputs or accuracy are wrong because of preprocessing, or before compiling with real calibration data.
+description: Write an edgeai-tidlrunner config YAML for a user's ONNX or TFLite model. Use when a model has no config yet, when outputs or accuracy are wrong because of preprocessing, or before compiling with real calibration data.
 ---
 
 # BYOM: write a tidlrunner config
@@ -9,7 +9,7 @@ A config file is the recommended way to compile. It sets the preprocessing and c
 
 ## 1. Inspect the model
 
-Use the tidlrunner environment.
+Use the tidlrunner environment:
 
 ```bash
 python - /path/to/model.onnx <<'EOF'
@@ -40,6 +40,8 @@ Wrong preprocessing is the most common cause of bad accuracy. Do not guess silen
 
 ## 3. Start from the closest sample
 
+Copy it next to the user's model as `<model>_config.yaml`. Set `session.model_path` (relative to the config file), `task_type`, `preprocess`, `session.input_mean`, `session.input_scale`, `session.input_data_layout` and `dataloader`. Remove `model_info.metric_reference` and `model_id` values that belong to the sample model.
+
 | Task | Sample config |
 |---|---|
 | Classification | `edgeai-tidlrunner/data/configs/samples/models/vision/classification/imagenet1k/torchvision/mobilenet_v2_tv_config.yaml` |
@@ -48,8 +50,6 @@ Wrong preprocessing is the most common cause of bad accuracy. Do not guess silen
 | Audio | `edgeai-tidlrunner/data/configs/samples/models/audio/` |
 | A modelhub model of the same family | its `<variant>_config.yaml` |
 | Blank template | `edgeai-tidlrunner/data/templates/configs/param_template_config.yaml` |
-
-Copy it next to the user's model as `<model>_config.yaml`. Set `session.model_path` (relative to the config file), `task_type`, `preprocess`, `session.input_mean`, `session.input_scale`, `session.input_data_layout` and `dataloader`. Remove `model_info.metric_reference` and `model_id` values that belong to the sample model.
 
 Key fields (config field ↔ CLI option, from `options.md`):
 
@@ -79,13 +79,3 @@ If the float outputs are wrong, the preprocessing or postprocessing is wrong. Fi
 Give the user the config path and a summary of the values that were assumed rather than confirmed. Then continue with `byom-compile`.
 
 Reference: `edgeai-tidlrunner/tidlrunner/docs/user_guide.md`, `options.md`, `generic_datasets.md`, `deep_dive.md`.
-
-## Example config files
-
-See example config files given in edgeai-tidlrunner and edgeai-modelhub
-
-- [edgeai-tidlrunner/data/configs/samples/models](../../../edgeai-tidlrunner/data/configs/samples/models/)
-- [edgeai-tidlrunner/data/configs/modelzoo/models](../../../edgeai-tidlrunner/data/configs/modelzoo/models/) 
-- [edgeai-modelhub/models](../../../edgeai-modelhub/models/)
-
-
